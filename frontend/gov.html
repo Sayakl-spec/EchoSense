@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoSense | Report & Suggest</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-gov">
+  <div class="bg-wrapper"></div>
+
+  <div class="container">
+    <a href="index.html" class="back-btn">← Back to Dashboard</a>
+
+    <header>
+      <h1>Citizen Report</h1>
+      <p class="subtitle">Report noise pollution & Find proposed parks</p>
+    </header>
+
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+
+      <!-- Report Form -->
+      <section class="glass-panel">
+        <h3 style="margin-bottom: 1rem;">Report High Noise Zone</h3>
+        <form
+          onsubmit="event.preventDefault(); alert('Report submitted to local authorities! Thank you for being a responsible citizen.');">
+          <label>Location Area</label>
+          <input type="text" placeholder="e.g. Market Square" required>
+
+          <label>Approx Noise Level</label>
+          <select>
+            <option>Loud (Traffic/Construction)</option>
+            <option>Very Loud (Industrial/Events)</option>
+            <option>Unbearable</option>
+          </select>
+
+          <label>Description</label>
+          <textarea rows="4" placeholder="Describe the source of noise..."></textarea>
+
+          <button type="submit" class="btn-feature"
+            style="width: 100%; justify-content: center; background: var(--secondary); border-color: var(--secondary);">
+             Submit Report
+          </button>
+        </form>
+      </section>
+
+      <!-- Park Suggestions -->
+      <section class="glass-panel">
+        <h3 style="margin-bottom: 1rem;">Proposed Park Locations</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem; color: #aaa;">Based on acoustic data, these areas are
+          identified as suitable for new parks.</p>
+
+        <div id="parks-list">Loading...</div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const response = await fetch('http://localhost:8000/parks');
+        const parks = await response.json();
+
+        const container = document.getElementById('parks-list');
+        container.innerHTML = '';
+
+        parks.forEach(park => {
+          const div = document.createElement('div');
+          div.style.marginBottom = '1rem';
+          div.style.padding = '1rem';
+          div.style.background = 'rgba(255,255,255,0.05)';
+          div.style.borderRadius = '8px';
+          div.innerHTML = `
+            <strong style="color: var(--primary)">${park.name}</strong>
+            <div style="font-size: 0.85rem; margin-top: 5px;">Suitability: ${park.suitability}</div>
+            <div style="font-size: 0.85rem; color: #ccc;">${park.reason}</div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (e) {
+        document.getElementById('parks-list').innerHTML = '<p>Failed to load suggestions.</p>';
+      }
+    });
+  </script>
+</body>
+
+</html>

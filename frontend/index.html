@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoSense</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Local Leaflet & Plugins -->
+  <link rel="stylesheet" href="libs/leaflet.css" />
+  <link rel="stylesheet" href="libs/Control.Geocoder.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-home">
+  <div class="bg-wrapper"></div>
+
+  <header class="main-header">
+    <div class="brand">
+      <img src="images/logo.png" alt="EchoSense Logo" class="logo-small">
+      <span class="brand-name">EchoSense</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <p class="hero-subtitle">WELCOME TO THE FUTURE</p>
+        <h1 class="hero-title">
+          JOIN THE<br>
+          <span class="gradient-text">ACOUSTIC<br>REVOLUTION</span>
+        </h1>
+        <p class="hero-description">
+          Experience real-time noise pollution monitoring and discover the quietest zones in your city. Join thousands
+          who are making informed decisions about their acoustic environment.
+        </p>
+
+      </div>
+
+      <div class="hero-image">
+        <div class="circle-container">
+          <img src="images/bg-home.jpg" alt="Acoustic Awareness" class="circular-img">
+          <div class="circle-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Navigation Cards -->
+      <nav class="nav-grid">
+        <a href="housing.html" class="btn-feature">
+          <span></span> Peaceful Living
+        </a>
+        <a href="gov.html" class="btn-feature">
+          <span></span> Report Noise
+        </a>
+        <a href="health.html" class="btn-feature">
+          <span></span> Ear Health Risk
+        </a>
+      </nav>
+
+      <!-- Main Dashboard -->
+      <section class="glass-panel">
+        <div style="text-align: center;">
+          <div class="status-indicator" id="statusIndicator"></div>
+          <h2 id="status">Ready to Scan</h2>
+          <br>
+          <h1 id="noiseLevel" style="font-size: 4rem; font-weight: 300;">-- dB</h1>
+          <p id="silenceScore" class="highlight-text">Silence Score: --</p>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem;">
+          <button id="startBtn" class="btn-primary" onclick="startListening()">Start Monitoring</button>
+          <button id="stopBtn" class="btn-secondary" onclick="stopListening()" disabled>Stop</button>
+        </div>
+
+        <canvas id="visualization" style="margin-top: 2rem;"></canvas>
+      </section>
+
+      <!-- Map Section -->
+      <section class="glass-panel">
+        <h3>Regional Noise Pollution Heatmap</h3>
+        <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 0.5rem;">Visualizing noise levels in your area and
+          nearby cities</p>
+
+        <!-- Color Legend -->
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem; font-size: 0.85rem;">
+          <span style="color: green;">🟢 None</span>
+          <span style="color: yellow;">🟡 Mild</span>
+          <span style="color: orange;">🟠 Moderate</span>
+          <span style="color: red;">🔴 High</span>
+        </div>
+
+        <div id="map"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="main-footer">
+    <img src="images/logo.png" alt="EchoSense Logo" class="logo-footer">
+    <p>EchoSense &copy; 2025 | Mapping the Sound Around You</p>
+    <p class="synchro-credit">by <span>Synchro</span></p>
+  </footer>
+
+  <script src="libs/leaflet.js"></script>
+  <script src="libs/leaflet-heat.js"></script>
+  <script src="libs/Control.Geocoder.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
